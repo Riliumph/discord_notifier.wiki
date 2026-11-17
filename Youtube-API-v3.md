@@ -16,7 +16,7 @@
 
 厳密な配信予約取得は以下で行う。
 
-```
+```http
 GET https://www.googleapis.com/youtube/v3/search
 ?part=snippet
 &channelId=<CHANNEL_ID>
@@ -34,7 +34,7 @@ GET https://www.googleapis.com/youtube/v3/search
 これはQuotaは1である。
 コレを使うことで、配信予約の開始はQuota1で判定できそう。
 
-```
+```http
 GET https://www.googleapis.com/youtube/v3/videos
     ?part=liveStreamingDetails,snippet,status
     &id=<VIDEO_ID>
@@ -55,3 +55,12 @@ GET https://www.googleapis.com/youtube/v3/videos
 
 `actualStartTime`が存在しない事が条件。
 存在すれば、それは配信中になる。また、`actualEndTime`が存在すれば配信終了を意味する。
+
+### [LiveBroadcasts.list](https://developers.google.com/youtube/data/live/reference/rest/v3/liveBroadcasts/list?hl=ja)
+
+```http
+GET https://www.googleapis.com/youtube/v3/liveBroadcasts
+    ?part=snippet,status
+    &broadcastStatus=upcoming
+    &mine=true
+```
