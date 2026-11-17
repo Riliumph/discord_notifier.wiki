@@ -56,11 +56,4 @@ GET https://www.googleapis.com/youtube/v3/videos
 `actualStartTime`が存在しない事が条件。
 存在すれば、それは配信中になる。また、`actualEndTime`が存在すれば配信終了を意味する。
 
-### [LiveBroadcasts.list](https://developers.google.com/youtube/data/live/reference/rest/v3/liveBroadcasts/list?hl=ja)
 
-```http
-GET https://www.googleapis.com/youtube/v3/liveBroadcasts
-    ?part=snippet,status
-    &broadcastStatus=upcoming
-    &mine=true
-```
