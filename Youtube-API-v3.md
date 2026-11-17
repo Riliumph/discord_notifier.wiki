@@ -14,5 +14,15 @@
 
 コストが高い。1回100消費するらしい。
 
+厳密な配信予約取得は以下で行う。
+
+```
+search.list
+eventType=upcoming
+type=video
+channelId=xxx
+```
+
+
 ### [PlaylistItems.list](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/list?hl=ja)
 
