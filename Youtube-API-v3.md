@@ -30,7 +30,7 @@ GET https://www.googleapis.com/youtube/v3/search
 
 ### [Videos.list](https://developers.google.com/youtube/data/reference/rest/v3/videos/list?hl=ja)
 
-`search.list`で取得したIDを保持しておけば、ピンポイントで変化を捉えられる。
+`search.list`や`Youtube RSS`で取得したIDを保持しておけば、ピンポイントで変化を捉えられる。
 これはQuotaは1である。
 コレを使うことで、配信予約の開始はQuota1で判定できそう。
 
