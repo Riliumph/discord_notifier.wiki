@@ -17,23 +17,41 @@
 厳密な配信予約取得は以下で行う。
 
 ```
-search.list
-eventType=upcoming
-type=video
-channelId=xxx
+GET https://www.googleapis.com/youtube/v3/search
+?part=snippet
+&channelId=<CHANNEL_ID>
+&eventType=upcoming
+&type=video
+&key=<API_KEY>
 ```
 
 ### [PlaylistItems.list](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/list?hl=ja)
 
 
-### Video.list
+### [Videos.list](https://developers.google.com/youtube/data/reference/rest/v3/videos/list?hl=ja)
 
 `search.list`で取得したIDを保持しておけば、ピンポイントで変化を捉えられる。
 これはQuotaは1である。
 コレを使うことで、配信予約の開始はQuota1で判定できそう。
 
 ```
-videos.list
-part=liveStreamingDetails
-id=xxx
+GET https://www.googleapis.com/youtube/v3/videos
+    ?part=liveStreamingDetails,snippet,status
+    &id=<VIDEO_ID>
+    &key=<API_KEY>
 ```
+
+```json
+{
+  "items": [
+    {
+      "liveStreamingDetails": {
+        "scheduledStartTime": "2026-11-18T12:00:00Z"
+      }
+    }
+  ]
+}
+```
+
+`actualStartTime`が存在しない事が条件。
+存在すれば、それは配信中になる。また、`actualEndTime`が存在すれば配信終了を意味する。
