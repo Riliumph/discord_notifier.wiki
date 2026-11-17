@@ -23,6 +23,17 @@ type=video
 channelId=xxx
 ```
 
-
 ### [PlaylistItems.list](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/list?hl=ja)
 
+
+### Video.list
+
+`search.list`で取得したIDを保持しておけば、ピンポイントで変化を捉えられる。
+これはQuotaは1である。
+コレを使うことで、配信予約の開始はQuota1で判定できそう。
+
+```
+videos.list
+part=liveStreamingDetails
+id=xxx
+```
